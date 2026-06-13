@@ -507,7 +507,7 @@ footer{border-top:1px solid rgba(201,168,76,.1);padding:1.75rem 2rem;display:fle
           <input class="admin-input" type="text" id="evtName" placeholder="Nom du client / événement">
           <input class="admin-input" type="text" id="evtDate" placeholder="Date (ex: 12 juin 2025)">
         </div>
-        <button class="btn-sm" style="margin-top:.75rem" onclick="createEvent()">Créer + générer mot de passe</button>
+        <button class="btn-sm" style="margin-top:.75rem" onclick="creerEvenement()">Créer + générer mot de passe</button>
         <div id="evtCreateStatus" class="status-msg"></div>
       </div>
       <div class="event-list" id="eventList"></div>
@@ -814,13 +814,13 @@ async function loadEventList(){
         <div class="event-item-pw">Mot de passe : <span class="pw-display">${e.password}</span></div>
       </div>
       <div class="event-actions">
-        <button class="btn-sm" onclick="selectEvent('${e.id}','${e.name}')">Gérer photos</button>
-        <button class="btn-sm danger" onclick="deleteEvent('${e.id}')">Supprimer</button>
+        <button class="btn-sm" onclick="selectionnerEvenement('${e.id}','${e.name}')">Gérer photos</button>
+        <button class="btn-sm danger" onclick="supprimerEvenement('${e.id}')">Supprimer</button>
       </div>
     </div>`).join('');
 }
 
-async function createEvent(){
+async function creerEvenement(){
   const name=document.getElementById('evtName').value.trim();
   const date=document.getElementById('evtDate').value.trim();
   if(!name){ toast('Entrez un nom'); return; }
@@ -833,7 +833,7 @@ async function createEvent(){
   loadEventList();
 }
 
-async function deleteEvent(id){
+async function supprimerEvenement(id){
   if(!confirm('Supprimer cet événement ?')) return;
   await sb.from('event_photos').delete().eq('event_id',id);
   await sb.from('events').delete().eq('id',id);
@@ -843,7 +843,7 @@ async function deleteEvent(id){
 }
 
 let activeEvtId=null;
-function selectEvent(id,name){
+function selectionnerEvenement(id,name){
   activeEvtId=id;
   document.getElementById('activeEvtName').textContent=name;
   document.getElementById('evtUploadSection').style.display='block';
